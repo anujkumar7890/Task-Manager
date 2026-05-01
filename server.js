@@ -42,7 +42,10 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 3000;
 
 connectDB().then(() => {
-  app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+  app.listen(PORT, '0.0.0.0', () => console.log(`🚀 Server running on port ${PORT}`));
+}).catch(err => {
+  console.error('Database connection failed, but starting server anyway:', err);
+  app.listen(PORT, '0.0.0.0', () => console.log(`🚀 Server running on port ${PORT} (DB Offline)`));
 });
 
 module.exports = app;
